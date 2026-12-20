@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رسالة لمشهورك</title>
+  <meta name="description" content="ابحث باسم المشهور واقرأ كلام الناس عنه، أو أرسل رسالتك باسمك أو كمجهول." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="رسالة لمشهورك" />
+  <meta name="twitter:description" content="ابحث باسم المشهور واقرأ كلام الناس عنه، أو أرسل رسالتك الآن." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* === الهوية والألوان === */
+    :root {
+      --burgundy: #4A0E1C;
+      --burgundy-dark: #330812;
+      --beige: #F5EFE6;
+      --beige-border: #D8C7B2;
+      --gold: #C6A46C;
+      --gold-light: #E2C99C;
+      --text: #2B1217;
+      --muted: #6E4F55;
+      --online: #34D399;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+      background: var(--beige);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.8;
+    }
+
+    /* === شريط الإحصائيات والدعم العلوي === */
+    .stats-bar {
+      background: var(--burgundy-dark);
+      color: var(--beige);
+      padding: 10px 16px;
+      border-bottom: 1px solid rgba(198, 164, 108, 0.35);
+      font-size: 0.92rem;
+    }
+
+    .stats-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item { display: flex; align-items: center; gap: 8px; }
+    .stat-num { color: var(--gold-light); font-weight: 700; font-size: 1.08rem; }
+
+    .dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--online); display: inline-block;
+    }
+
+    .support-btn {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--burgundy-dark);
+      border: 1px solid #FFFDF9;
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-family: 'Noto Naskh Arabic', serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .support-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+    }
+
+    /* === الهيدر والبحث === */
+    header {
+      background: linear-gradient(135deg, var(--burgundy), #611527);
+      color: var(--beige);
+      text-align: center;
+      padding: 44px 18px 54px;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .title {
+      font-size: clamp(2.1rem, 5.5vw, 3.2rem);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--gold-light);
+      font-size: 1.1rem;
+      margin-bottom: 24px;
+    }
+
+    .search-box {
+      max-width: 580px;
+      margin: 0 auto;
+      display: flex;
+      background: var(--beige);
+      border: 2px solid var(--gold);
+      border-radius: 50px;
+      padding: 5px;
+    }
+
+    .search-box input {
+      flex: 1; border: none; background: transparent;
+      padding: 11px 18px; font-size: 1rem;
+      font-family: 'Noto Naskh Arabic', serif; color: var(--burgundy); outline: none;
+    }
+
+    .search-box button {
+      background: var(--burgundy); color: var(--beige);
+      border: none; border-radius: 40px; padding: 0 20px;
+      font-family: 'Noto Naskh Arabic', serif; font-weight: 700; cursor: pointer;
+    }
+
+    /* === المحتوى === */
+    .container { max-width: 980px; margin: -26px auto 50px; padding: 0 16px; }
+
+    .card {
+      background: #FFFDF9;
+      border: 1.5px solid var(--beige-border);
+      border-top: 4px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 25px rgba(74, 14, 28, 0.06);
+    }
+
+    .section-title {
+      color: var(--burgundy);
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    @media (max-width: 650px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    label { display: block; font-weight: 700; color: var(--burgundy); margin-bottom: 6px; font-size: 0.95rem; }
+
+    input, textarea {
+      width: 100%; padding: 11px 14px;
+      border: 1.5px solid var(--beige-border); border-radius: 12px;
+      background: var(--beige); color: var(--text);
+      font-family: 'Noto Naskh Arabic', serif; font-size: 1rem; outline: none;
+    }
+
+    textarea { font-size: 1.12rem; min-height: 110px; resize: vertical; }
+
+    .sender-modes { display: flex; gap: 8px; margin-bottom: 8px; }
+    .mode-btn {
+      flex: 1; padding: 9px; border-radius: 10px; cursor: pointer;
+      border: 1.5px solid var(--beige-border); background: var(--beige);
+      color: var(--burgundy); font-family: 'Noto Naskh Arabic', serif; font-weight: 700;
+    }
+    .mode-btn.active { background: var(--burgundy); color: var(--beige); border-color: var(--burgundy); }
+
+    .btn-send {
+      margin-top: 14px;
+      background: var(--burgundy); color: var(--beige);
+      border: 2px solid var(--gold); border-radius: 12px;
+      padding: 11px 28px; font-size: 1rem; font-weight: 700;
+      font-family: 'Noto Naskh Arabic', serif; cursor: pointer;
+    }
+
+    .results-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 16px; gap: 10px; flex-wrap: wrap;
+    }
+
+    .badge {
+      background: var(--burgundy); color: var(--gold-light);
+      padding: 4px 14px; border-radius: 20px; font-weight: 700; font-size: 0.9rem;
+    }
+
+    .messages { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+
+    .msg {
+      background: #FFFDF9; border: 1.5px solid var(--beige-border);
+      border-radius: 16px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+
+    .msg-top {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px dashed var(--beige-border); padding-bottom: 8px; margin-bottom: 12px;
+    }
+
+    .celeb { color: var(--burgundy); font-size: 1.25rem; font-weight: 700; }
+    .date { color: var(--muted); font-size: 0.85rem; }
+
+    .msg-text {
+      font-size: 1.12rem;
+      white-space: pre-wrap; margin-bottom: 16px;
+    }
+
+    .msg-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid #EFE6D8; padding-top: 10px; font-size: 0.88rem; color: var(--muted);
+    }
+
+    .x-link {
+      color: var(--burgundy); text-decoration: none;
+      border: 1px solid var(--beige-border); border-radius: 8px; padding: 4px 10px; font-weight: 700;
+    }
+
+    .empty {
+      grid-column: 1 / -1; text-align: center; padding: 36px 16px;
+      background: #FFFDF9; border: 2px dashed var(--beige-border); border-radius: 16px;
+    }
+
+    /* === نافذة QR الدعم === */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 6, 12, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: #FFFDF9;
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-title {
+      color: var(--burgundy);
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .modal-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .qr-box {
+      background: #ffffff;
+      border: 1.5px dashed var(--gold);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .qr-box img {
+      width: 240px;
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .qr-placeholder {
+      color: var(--burgundy);
+      font-size: 0.92rem;
+      padding: 28px 12px;
+    }
+
+    .modal-close {
+      background: var(--burgundy);
+      color: var(--beige);
+      border: none;
+      border-radius: 10px;
+      padding: 9px 24px;
+      font-family: 'Noto Naskh Arabic', serif;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* === الفوتر والحقوق === */
+    footer {
+      text-align: center;
+      padding: 24px 16px 38px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      border-top: 1px solid var(--beige-border);
+      background: #EFE6D8;
+    }
+
+    footer a {
+      color: var(--burgundy);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px solid var(--gold);
+    }
+
+    /* === إضافاتك الجديدة هنا === */
+  </style>
+</head>
+<body>
+
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item">الرسائل المرسلة: <span class="stat-num" id="totalCount">0</span></div>
+      <div class="stat-item"><span class="dot"></span> المتصلون الآن: <span class="stat-num" id="onlineCount">18</span></div>
+      <button type="button" class="support-btn" id="openSupportBtn">ادعم صاحب الموقع يسدد دينه</button>
+    </div>
+  </div>
+
+  <header>
+    <h1 class="title">رسالة لمشهورك</h1>
+    <p class="subtitle">ابحث باسم المشهور فقط لترى كلام الناس عنه، أو أرسل رسالتك الآن</p>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="ابحث باسم المشهور فقط (بدون @)..." autocomplete="off" />
+      <button type="button" id="resetSearch">الكل</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2 class="section-title">أرسل رسالتك</h2>
+      <form id="msgForm">
+        <div class="grid-2">
+          <div>
+            <label for="celebInput">اسم المشهور (بدون يوزر)</label>
+            <input type="text" id="celebInput" placeholder="مثال: بدر العلي" required />
+          </div>
+          <div>
+            <label>المرسل</label>
+            <div class="sender-modes">
+              <button type="button" class="mode-btn active" id="anonBtn">مجهول</button>
+              <button type="button" class="mode-btn" id="userBtn">يوزري (@)</button>
+            </div>
+            <input type="text" id="handleInput" placeholder="@username" style="display:none;" />
+          </div>
+        </div>
+
+        <div>
+          <label for="textInput">نص الرسالة</label>
+          <textarea id="textInput" placeholder="اكتب رسالتك هنا..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-send">إرسال الرسالة</button>
+      </form>
+    </section>
+
+    <section>
+      <div class="results-head">
+        <h2 class="section-title" id="resultsTitle" style="margin:0;">أحدث الرسائل</h2>
+        <span class="badge" id="resultsBadge">0 رسالة</span>
+      </div>
+      <div class="messages" id="messagesList"></div>
+    </section>
+
+    <!-- إضافات HTML الجديدة هنا -->
+  </main>
+
+  <!-- نافذة QR الدعم -->
+  <div class="modal-backdrop" id="supportModal" role="dialog" aria-modal="true" aria-labelledby="supportTitle">
+    <div class="modal-card">
+      <h3 class="modal-title" id="supportTitle">ادعم صاحب الموقع يسدد دينه</h3>
+      <p class="modal-desc">شكراً ي عسل .</p>
+      <div class="qr-box" id="qrBox">
+        <img id="qrImage" src="" alt="رمز QR لدعم صاحب الموقع" style="display:none;" />
+        <p class="qr-placeholder" id="qrPlaceholder">ارفع صورة الـ QR باسم <strong>qr.png</strong> بجانب index.html.</p>
+      </div>
+      <button type="button" class="modal-close" id="closeSupportBtn">إغلاق</button>
+    </div>
+  </div>
+
+  <footer>
+    جميع الحقوق محفوظة لـ
+    <a id="ownerTwitterLink" href="https://x.com/imaznsaudi?s=11&t=1mZE4ShCmQ5jdNou822HaQ" target="_blank" rel="noopener">@imaznsaudi</a>
+    — رسالة لمشهورك
+  </footer>
+
+  <script>
+    // === إعداداتك السريعة ===
+    const QR_IMAGE_URL = './qr.png'; // ضع صورة الـ QR الأصلية في نفس مجلد index.html بهذا الاسم
+    const OWNER_TWITTER_URL = 'https://x.com/imaznsaudi?s=11&t=1mZE4ShCmQ5jdNou822HaQ';
+    const OWNER_TWITTER_HANDLE = 'imaznsaudi';
+
+    const STORAGE_KEY = 'risalah_koder_v2';
+    const initialData = [
+      { id: 1, celeb: 'تركي العساف', text: 'محتواك راقٍ ومختلف، شكراً على حضورك.', sender: 'مجهول', date: 'اليوم' },
+      { id: 2, celeb: 'سارة السبيعي', text: 'أتابعك من زمان وأفتخر بطموحك.', sender: '@noura_art', date: 'أمس' }
+    ];
+
+    let messages = JSON.parse(localStorage.getItem(STORAGE_KEY)) || initialData;
+    let anonymousMode = true;
+
+    const searchInput = document.getElementById('searchInput');
+    const resetSearch = document.getElementById('resetSearch');
+    const msgForm = document.getElementById('msgForm');
+    const celebInput = document.getElementById('celebInput');
+    const textInput = document.getElementById('textInput');
+    const handleInput = document.getElementById('handleInput');
+    const anonBtn = document.getElementById('anonBtn');
+    const userBtn = document.getElementById('userBtn');
+    const messagesList = document.getElementById('messagesList');
+    const resultsTitle = document.getElementById('resultsTitle');
+    const resultsBadge = document.getElementById('resultsBadge');
+    const totalCount = document.getElementById('totalCount');
+    const onlineCount = document.getElementById('onlineCount');
+
+    const openSupportBtn = document.getElementById('openSupportBtn');
+    const closeSupportBtn = document.getElementById('closeSupportBtn');
+    const supportModal = document.getElementById('supportModal');
+    const qrImage = document.getElementById('qrImage');
+    const qrPlaceholder = document.getElementById('qrPlaceholder');
+    const ownerTwitterLink = document.getElementById('ownerTwitterLink');
+
+    ownerTwitterLink.textContent = `@${OWNER_TWITTER_HANDLE}`;
+    ownerTwitterLink.href = OWNER_TWITTER_URL;
+
+    if (QR_IMAGE_URL.trim()) {
+      qrImage.src = QR_IMAGE_URL.trim();
+      qrImage.onload = () => {
+        qrImage.style.display = 'block';
+        qrPlaceholder.style.display = 'none';
+      };
+    }
+
+    const esc = s => String(s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    openSupportBtn.onclick = () => supportModal.classList.add('open');
+    closeSupportBtn.onclick = () => supportModal.classList.remove('open');
+    supportModal.onclick = e => { if (e.target === supportModal) supportModal.classList.remove('open'); };
+
+    anonBtn.onclick = () => {
+      anonymousMode = true;
+      anonBtn.classList.add('active'); userBtn.classList.remove('active');
+      handleInput.style.display = 'none'; handleInput.required = false;
+    };
+
+    userBtn.onclick = () => {
+      anonymousMode = false;
+      userBtn.classList.add('active'); anonBtn.classList.remove('active');
+      handleInput.style.display = 'block'; handleInput.required = true;
+    };
+
+    function updateStats() {
+      totalCount.textContent = messages.length;
+    }
+
+    function render(query = '') {
+      const q = query.trim().toLowerCase().replace(/^@+/, '');
+      const list = q ? messages.filter(m => m.celeb.toLowerCase().includes(q)) : messages;
+
+      resultsTitle.textContent = q ? `نتائج: ${query.trim()}` : 'أحدث الرسائل';
+      resultsBadge.textContent = `${list.length} رسالة`;
+
+      if (!list.length) {
+        messagesList.innerHTML = `<div class="empty"><h3>لا توجد رسائل لهذا الاسم</h3><p>اكتب أول رسالة لـ <strong>${esc(query.trim())}</strong> من الأعلى.</p></div>`;
+        return;
+      }
+
+      messagesList.innerHTML = list.map(m => {
+        const tweet = encodeURIComponent(`رسالة إلى ${m.celeb}:\n"${m.text}"\n— ${m.sender}\n#رسالة_لمشهورك`);
+        return `
+          <article class="msg">
+            <div>
+              <div class="msg-top">
+                <span class="celeb">إلى: ${esc(m.celeb)}</span>
+                <span class="date">${esc(m.date)}</span>
+              </div>
+              <p class="msg-text">${esc(m.text)}</p>
+            </div>
+            <div class="msg-foot">
+              <span>من: ${esc(m.sender)}</span>
+              <a class="x-link" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${tweet}">مشاركة X</a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    msgForm.onsubmit = e => {
+      e.preventDefault();
+      const celeb = celebInput.value.trim().replace(/^@+/, '');
+      const text = textInput.value.trim();
+      const sender = anonymousMode
+        ? 'مجهول'
+        : (`@${handleInput.value.trim().replace(/^@+/, '')}` || 'مجهول');
+
+      if (!celeb || !text) return;
+
+      messages.unshift({ id: Date.now(), celeb, text, sender, date: 'الآن' });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+      msgForm.reset();
+      anonBtn.click();
+      updateStats();
+      render(searchInput.value);
+    };
+
+    searchInput.oninput = e => render(e.target.value);
+    resetSearch.onclick = () => { searchInput.value = ''; render(''); };
+
+    let online = 18;
+    setInterval(() => {
+      online = Math.max(7, Math.min(60, online + (Math.floor(Math.random() * 5) - 2)));
+      onlineCount.textContent = online;
+    }, 4500);
+
+    updateStats();
+    render();
+
+    /* === إضافات JS الجديدة هنا === */
+  </script>
+</body>
+</html>
